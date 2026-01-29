@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Depths of Mimir - A Roguelike Adventure</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: #0a0a0f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Press Start 2P', 'Courier New', monospace;
+            overflow: hidden;
+        }
+        
+        #game-container {
+            position: relative;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+        
+        canvas {
+            display: block;
+            background: #0a0a0f;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+        
+        #loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #0a0a0f;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #8b8b8b;
+            font-size: 12px;
+            z-index: 1000;
+        }
+        
+        #loading h1 {
+            color: #c4a000;
+            font-size: 24px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(196, 160, 0, 0.5);
+        }
+        
+        .loading-bar {
+            width: 200px;
+            height: 8px;
+            background: #1a1a2e;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .loading-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #c4a000, #ffd700);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        #loading-text {
+            color: #666;
+            font-size: 10px;
+        }
+        
+        .hidden { display: none !important; }
+        
+        /* Mobile controls */
+        #mobile-controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            gap: 10px;
+            z-index: 100;
+        }
+        
+        @media (max-width: 768px) {
+            #mobile-controls { display: flex; }
+        }
+        
+        .mobile-btn {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            color: white;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+        }
+        
+        .dpad {
+            display: grid;
+            grid-template-columns: repeat(3, 50px);
+            grid-template-rows: repeat(3, 50px);
+            gap: 2px;
+        }
+        
+        .dpad .mobile-btn {
+            width: 50px;
+            height: 50px;
+        }
+        
+        .dpad-empty { visibility: hidden; }
+    </style>
+</head>
+<body>
+    <div id="loading">
+        <h1>DEPTHS OF MIMIR</h1>
+        <div class="loading-bar">
+            <div class="loading-fill" id="loading-fill"></div>
+        </div>
+        <div id="loading-text">Generating dungeons...</div>
+    </div>
+    
+    <div id="game-container">
+        <canvas id="game"></canvas>
+    </div>
+    
+    <div id="mobile-controls">
+        <div class="dpad">
+            <div class="dpad-empty"></div>
+            <button class="mobile-btn" data-key="ArrowUp">↑</button>
+            <div class="dpad-empty"></div>
+            <button class="mobile-btn" data-key="ArrowLeft">←</button>
+            <button class="mobile-btn" data-key="Space">⚔</button>
+            <button class="mobile-btn" data-key="ArrowRight">→</button>
+            <div class="dpad-empty"></div>
+            <button class="mobile-btn" data-key="ArrowDown">↓</button>
+            <div class="dpad-empty"></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+            <button class="mobile-btn" data-key="KeyI">I</button>
+            <button class="mobile-btn" data-key="Escape">⏸</button>
+        </div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
